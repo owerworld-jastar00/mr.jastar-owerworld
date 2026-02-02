@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мистер Джостар - ДжоДжо Вики</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== ОСНОВНЫЕ СТИЛИ ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* ===== ШАПКА ===== */
+        header {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            animation: slideDown 1s ease-out;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #ffd700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+            animation: glow 2s infinite alternate;
+        }
+        
+        .logo span {
+            color: #e63946;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav li {
+            margin-left: 30px;
+        }
+        
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.1rem;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        nav a:hover {
+            color: #ffd700;
+            background: rgba(255, 215, 0, 0.1);
+        }
+        
+        /* ===== ОСНОВНОЙ КОНТЕНТ ===== */
+        main {
+            margin-top: 100px;
+            padding-bottom: 50px;
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 60px 0;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 15px;
+            margin-bottom: 50px;
+            animation: fadeIn 1.5s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: #ffd700;
+            text-transform: uppercase;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            color: #ddd;
+        }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: #ffd700;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: #e63946;
+        }
+        
+        .content-section {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease-out;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 215, 0, 0.1);
+        }
+        
+        /* ===== ЦВЕТЫ ===== */
+        .flowers-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .flower {
+            position: absolute;
+            font-size: 24px;
+            opacity: 0.3;
+            color: #e63946;
+            animation: float 15s infinite linear;
+        }
+        
+        /* ===== СТАТИСТИКА ===== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .stat-card {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-10px);
+            border-color: #ffd700;
+        }
+        
+        .stat-value {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #ffd700;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 1.2rem;
+            color: #ddd;
+        }
+        
+        /* ===== ГАЛЕРЕЯ (подготовка) ===== */
+        .gallery-placeholder {
+            text-align: center;
+            padding: 60px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            border: 2px dashed rgba(255, 215, 0, 0.3);
+            margin-top: 20px;
+        }
+        
+        .gallery-placeholder i {
+            font-size: 4rem;
+            color: #ffd700;
+            margin-bottom: 20px;
+            display: block;
+        }
+        
+        /* ===== ПОДВАЛ ===== */
+        footer {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 30px 0;
+            text-align: center;
+            margin-top: 50px;
+        }
+        
+        footer p {
+            color: #aaa;
+            margin-bottom: 10px;
+        }
+        
+        /* ===== АНИМАЦИИ ===== */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 10px rgba(255, 215, 0, 0.5); }
+            to { text-shadow: 0 0 20px rgba(255, 215, 0, 0.8), 0 0 30px rgba(255, 215, 0, 0.6); }
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        /* ===== АДАПТИВНОСТЬ ===== */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav li {
+                margin: 5px 10px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Плавающие цветы -->
+    <div class="flowers-container" id="flowersContainer"></div>
+    
+    <!-- Шапка сайта -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">Мистер <span>Джостар</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#about">История</a></li>
+                    <li><a href="#battles">Битвы</a></li>
+                    <li><a href="#stats">Статистика</a></li>
+                    <li><a href="#gallery">Галерея</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Основное содержимое -->
+    <main class="container">
+        <!-- Герой-секция -->
+        <section class="hero">
+            <h1>Мистер Джостар</h1>
+            <p>Харизматичный и элегантный джентльмен из вселенной JoJo's Bizarre Adventure, известный своей непоколебимой волей, стратегическим умом и легендарным Stand'ом — Star Platinum.</p>
+            <div class="hero-badge">
+                <span class="hero-tag">#StandUser</span>
+                <span class="hero-tag">#JoestarFamily</span>
+                <span class="hero-tag">#ORAORAORA</span>
+            </div>
+        </section>
+        
+        <!-- История -->
+        <section id="about" class="content-section">
+            <h2 class="section-title">История Мистера Джостара</h2>
+            <p>Мистер Джостар (настоящее имя — ???) — один из самых загадочных и могущественных носителей Stand'а во вселенной JoJo. Его происхождение окутано тайной, но известно, что он является потомком легендарной семьи Джостаров.</p>
+            <p>Обладая невероятной силой воли и стратегическим мышлением, Мистер Джостар участвовал в многочисленных битвах против сил зла, всегда сохраняя джентльменскую элегантность и хладнокровие даже в самых опасных ситуациях.</p>
+            <p>Его Stand, Star Platinum, известен своей невероятной скоростью, точностью и силой, способной сокрушить даже самых могущественных противников знаменитым криком "ORA ORA ORA!".</p>
+        </section>
+        
+        <!-- Битвы -->
+        <section id="battles" class="content-section">
+            <h2 class="section-title">Знаменитые битвы</h2>
+            <div class="battles-list">
+                <div class="battle-item">
+                    <h3><i class="fas fa-fist-raised"></i> Против Дио Брандо</h3>
+                    <p>Эпичное противостояние, которое длилось несколько эпизодов. Используя тактику и силу Star Platinum, Мистер Джостар смог одолеть могущественного вампира.</p>
+                </div>
+                <div class="battle-item">
+                    <h3><i class="fas fa-crown"></i> Против Киры Йошикаге</h3>
+                    <p>Сражение с серийным убийцей, обладающим Stand'ом Killer Queen. Потребовалась вся изобретательность Джостара, чтобы противостоять способностям врага.</p>
+                </div>
+                <div class="battle-item">
+                    <h3><i class="fas fa-dragon"></i> Против Дьяволо</h3>
+                    <p>Битва с боссом мафии, чей Stand King Crimson обладал способностью манипулировать временем. Одна из самых сложных битв в карьере Джостара.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Статистика -->
+        <section id="stats" class="content-section">
+            <h2 class="section-title">Статистика битв</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-value" id="wins">42</span>
+                    <span class="stat-label">Побед</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="losses">7</span>
+                    <span class="stat-label">Поражений</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="draws">3</span>
+                    <span class="stat-label">Ничьих</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="ora-count">987</span>
+                    <span class="stat-label">"ORA!" сказано</span>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Галерея (заглушка) -->
+        <section id="gallery" class="content-section">
+            <h2 class="section-title">Галерея изображений</h2>
+            <p>В этом разделе будут отображаться изображения Мистера Джостара, его битв и Stand'а. Вы сможете добавлять свои изображения позже.</p>
+            
+            <div class="gallery-placeholder">
+                <i class="fas fa-images"></i>
+                <h3>Галерея в разработке</h3>
+                <p>Это место для ваших будущих изображений. Вы сможете добавлять их, редактируя код сайта.</p>
+                <button id="addImageBtn" class="gallery-btn">Добавить изображение (тест)</button>
+            </div>
+            
+            <!-- Здесь будут появляться изображения -->
+            <div id="imageGallery" class="gallery-grid"></div>
+        </section>
+    </main>
+    
+    <!-- Подвал -->
+    <footer>
+        <div class="container">
+            <p>© 2023 ДжоДжо Вики. Все права на персонажей принадлежат Hirohiko Araki.</p>
+            <p>Сайт создан фанатом для фанатов JoJo's Bizarre Adventure</p>
+            <p id="visitCounter">Посетителей сегодня: <span>1</span></p>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script>
+        // ===== СОЗДАНИЕ ПЛАВАЮЩИХ ЦВЕТОВ =====
+        function createFlowers() {
+            const container = document.getElementById('flowersContainer');
+            const flowerEmojis = ['❀', '✿', '✾', '❁', '🌸', '🌺', '🌼'];
+            
+            // Создаем 15 цветов
+            for (let i = 0; i < 15; i++) {
+                const flower = document.createElement('div');
+                flower.className = 'flower';
+                flower.innerHTML = flowerEmojis[Math.floor(Math.random() * flowerEmojis.length)];
+                
+                // Случайная позиция и анимация
+                flower.style.left = Math.random() * 100 + 'vw';
+                flower.style.animationDelay = Math.random() * 15 + 's';
+                flower.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                
+                // Случайный цвет
+                const colors = ['#e63946', '#ffd700', '#a8dadc', '#f1faee'];
+                flower.style.color = colors[Math.floor(Math.random() * colors.length)];
+                
+                container.appendChild(flower);
+            }
+        }
+        
+        // ===== АНИМАЦИЯ СТАТИСТИКИ =====
+        function animateStats() {
+            const stats = [
+                { id: 'wins', target: 42, duration: 2000 },
+                { id: 'losses', target: 7, duration: 1500 },
+                { id: 'draws', target: 3, duration: 1000 },
+                { id: 'ora-count', target: 987, duration: 2500 }
+            ];
+            
+            stats.forEach(stat => {
+                const element = document.getElementById(stat.id);
+                let current = 0;
+                const increment = stat.target / (stat.duration / 16); // 60fps
+                
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= stat.target) {
+                        current = stat.target;
+                        clearInterval(timer);
+                    }
+                    element.textContent = Math.floor(current);
+                }, 16);
+            });
+        }
+        
+        // ===== СИМУЛЯЦИЯ ДОБАВЛЕНИЯ ИЗОБРАЖЕНИЙ =====
+        function setupGallery() {
+            const addBtn = document.getElementById('addImageBtn');
+            const gallery = document.getElementById('imageGallery');
+            
+            // Примеры изображений (в реальности будут ваши картинки)
+            const sampleImages = [
+                { title: "Star Platinum", desc: "Мощный Stand Мистера Джостара" },
+                { title: "Джостар позирует", desc: "Классическая поза Джостара" },
+                { title: "Битва с Дио", desc: "Эпичное противостояние" }
+            ];
+            
+            addBtn.addEventListener('click', function() {
+                // Создаем пример изображения
+                const randomImg = sampleImages[Math.floor(Math.random() * sampleImages.length)];
+                
+                const imgCard = document.createElement('div');
+                imgCard.className = 'img-card';
+                imgCard.innerHTML = `
+                    <div class="img-placeholder">
+                        <i class="fas fa-image"></i>
+                        <div class="img-overlay">
+                            <h4>${randomImg.title}</h4>
+                            <p>${randomImg.desc}</p>
+                        </div>
+                    </div>
+                `;
+                
+                // Добавляем анимацию
+                imgCard.style.animation = 'fadeInUp 0.5s ease-out';
+                
+                // Добавляем в галерею
+                gallery.appendChild(imgCard);
+                
+                // Меняем текст кнопки
+                addBtn.textContent = 'Добавлено! Ещё?';
+                setTimeout(() => {
+                    addBtn.textContent = 'Добавить изображение (тест)';
+                }, 1000);
+                
+                // Пульсирующая анимация
+                addBtn.style.animation = 'pulse 0.3s';
+                setTimeout(() => {
+                    addBtn.style.animation = '';
+                }, 300);
+            });
+            
+            // Стили для галереи
+            const style = document.createElement('style');
+            style.textContent = `
+                .gallery-grid {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                    gap: 20px;
+                    margin-top: 30px;
+                }
+                
+                .img-card {
+                    background: rgba(0, 0, 0, 0.3);
+                    border-radius: 10px;
+                    overflow: hidden;
+                    transition: transform 0.3s;
+                }
+                
+                .img-card:hover {
+                    transform: scale(1.05);
+                }
+                
+                .img-placeholder {
+                    height: 200px;
+                    background: linear-gradient(45deg, #1a1a2e, #16213e);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    position: relative;
+                }
+                
+                .img-placeholder i {
+                    font-size: 4rem;
+                    color: rgba(255, 215, 0, 0.3);
+                }
+                
+                .img-overlay {
+                    position: absolute;
+                    bottom: 0;
+                    left: 0;
+                    right: 0;
+                    background: rgba(0, 0, 0, 0.8);
+                    padding: 15px;
+                    transform: translateY(100%);
+                    transition: transform 0.3s;
+                }
+                
+                .img-card:hover .img-overlay {
+                    transform: translateY(0);
+                }
+                
+                .img-overlay h4 {
+                    color: #ffd700;
+                    margin-bottom: 5px;
+                }
+                
+                .gallery-btn {
+                    background: linear-gradient(45deg, #e63946, #ffd700);
+                    color: #000;
+                    border: none;
+                    padding: 12px 25px;
+                    border-radius: 30px;
+                    font-size: 1rem;
+                    font-weight: bold;
+                    cursor: pointer;
+                    transition: all 0.3s;
+                    margin-top: 20px;
+                }
+                
+                .gallery-btn:hover {
+                    transform: translateY(-3px);
+                    box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+                }
+                
+                .hero-badge {
+                    margin-top: 20px;
+                }
+                
+                .hero-tag {
+                    display: inline-block;
+                    background: rgba(255, 215, 0, 0.1);
+                    color: #ffd700;
+                    padding: 5px 15px;
+                    border-radius: 20px;
+                    margin: 0 5px;
+                    font-size: 0.9rem;
+                }
+                
+                .battle-item {
+                    background: rgba(255, 215, 0, 0.05);
+                    padding: 20px;
+                    border-radius: 10px;
+                    margin-bottom: 15px;
+                    border-left: 4px solid #e63946;
+                }
+                
+                .battle-item h3 {
+                    color: #ffd700;
+                    margin-bottom: 10px;
+                }
+                
+                .battle-item i {
+                    margin-right: 10px;
+                }
+            `;
+            document.head.appendChild(style);
+        }
+        
+        // ===== СЧЕТЧИК ПОСЕТИТЕЛЕЙ =====
+        function setupVisitorCounter() {
+            const counterElement = document.querySelector('#visitCounter span');
+            let count = localStorage.getItem('jojoVisitors');
+            
+            if (!count) {
+                count = 1;
+            } else {
+                count = parseInt(count) + 1;
+            }
+            
+            // Сохраняем в localStorage (в реальном сайте это будет на сервере)
+            localStorage.setItem('jojoVisitors', count);
+            counterElement.textContent = count;
+            
+            // Анимация счетчика
+            counterElement.style.display = 'inline-block';
+            counterElement.style.transform = 'scale(1.5)';
+            setTimeout(() => {
+                counterElement.style.transform = 'scale(1)';
+            }, 300);
+        }
+        
+        // ===== ПЛАВНАЯ ПРОКРУТКА =====
+        function setupSmoothScroll() {
+            document.querySelectorAll('nav a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        }
+        
+        // ===== ЗАПУСК ВСЕХ ФУНКЦИЙ ПРИ ЗАГРУЗКЕ =====
+        document.addEventListener('DOMContentLoaded', function() {
+            createFlowers();
+            animateStats();
+            setupGallery();
+            setupVisitorCounter();
+            setupSmoothScroll();
+            
+            // Добавляем эффект при скролле
+            window.addEventListener('scroll', function() {
+                const header = document.querySelector('header');
+                if (window.scrollY > 50) {
+                    header.style.background = 'rgba(0, 0, 0, 0.95)';
+                } else {
+                    header.style.background = 'rgba(0, 0, 0, 0.8)';
+                }
+            });
+            
+            console.log('Сайт Мистера Джостара загружен! ОРА!');
+        });
+    </script>
+</body>
+</html>
